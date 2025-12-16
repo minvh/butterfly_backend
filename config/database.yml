@@ -1,0 +1,12 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: 5
+  username: <%= ENV["DATABASE_USERNAME"] %>
+  password: <%= ENV["DATABASE_PASSWORD"] %>
+  host: db
+  port: <%= ENV["DATABASE_PORT"] %>
+
+development:
+  <<: *default
+  database: <%= ENV["DATABASE_NAME"] %>
